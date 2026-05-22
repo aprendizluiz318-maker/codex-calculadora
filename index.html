@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lussan — Calculadora de Precificação</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--am:#F5C400;--bo:#7B1D2E;--bo3:#3D0B18;--bg:#0f0408;--bg2:#1a0810;--bg3:#220c14;--card:#1e0b12;--card2:#261020;--text:#f0e8ea;--muted:rgba(240,232,234,.48);--muted2:rgba(240,232,234,.12);--green:#22c55e;--orange:#f97316;--red:#ef4444}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+.hd{background:var(--bo3);border-bottom:2px solid rgba(245,196,0,.2);padding:14px 20px;display:flex;align-items:center;gap:12px}
+.hd-logo{width:40px;height:40px;border-radius:50%;background:var(--am);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:700;font-size:14px;color:var(--bo);flex-shrink:0}
+.hd-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;color:var(--am)}
+.hd-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.main{display:grid;grid-template-columns:340px 1fr;min-height:calc(100vh - 58px)}
+.panel-left{background:var(--bg2);border-right:1px solid var(--muted2);padding:16px}
+.panel-right{padding:16px}
+h2{font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;color:var(--am);margin:14px 0 8px;letter-spacing:.04em}
+.info-note{background:rgba(245,196,0,.06);border:1px solid rgba(245,196,0,.15);border-radius:7px;padding:9px 12px;font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+input[type=text],input[type=number],select{width:100%;background:var(--card);border:1px solid var(--muted2);color:var(--text);padding:8px 10px;border-radius:7px;font-size:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:none}
+.btn-primary{background:var(--am);color:var(--bo)}
+.recipe-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:12px}
+.recipe-table th{background:var(--bg3);color:var(--muted);font-size:10px;font-weight:700;padding:7px 8px;text-align:left}
+.recipe-table td{padding:6px 8px;border-top:1px solid var(--muted2)}
+.result-card{background:var(--card);border:2px solid rgba(245,196,0,.2);border-radius:10px;padding:16px;margin-bottom:14px}
+.result-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--muted2)}
+.result-val{font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;color:var(--am)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.price-card{background:var(--bg3);border-radius:8px;padding:12px;text-align:center;border:1px solid var(--muted2)}
+.price-card-val{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;color:var(--am)}
+@media(max-width:768px){.main{grid-template-columns:1fr}.price-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="hd"><div class="hd-logo">LP</div><div><div class="hd-title">Lussan — Calculadora de Precificação</div><div class="hd-sub">Ficha técnica · Custo real · Preço correto</div></div></div>
+<div class="main">
+  <div class="panel-left">
+    <h2>Ingredientes</h2>
+    <div class="info-note">Informe a <strong>quantidade usada</strong> e o <strong>custo por unidade</strong> de cada ingrediente.</div>
+    <input type="text" id="recipe-name" placeholder="Nome do Produto">
+  </div>
+  <div class="panel-right">
+    <h2>Ingredientes na Receita</h2>
+    <table class="recipe-table"><thead><tr><th>Ingrediente</th><th>Qtd</th><th>Unid</th><th>Custo/Un</th><th>Subtotal</th></tr></thead><tbody><tr><td colspan="5">Adicione ingredientes usando o painel esquerdo →</td></tr></tbody></table>
+    <h2>Configurar Preço</h2>
+    <div class="result-card">
+      <div class="result-row"><span>Custo alimentar (ingredientes)</span><span class="result-val" id="r-food-cost">R$ 0,00</span></div>
+      <div class="result-row"><span>Embalagem</span><span class="result-val" id="r-emb-cost">R$ 0,00</span></div>
+      <div class="result-row"><span><strong>Custo total de produção</strong></span><span class="result-val" id="r-total-cost">R$ 0,00</span></div>
+    </div>
+    <div class="price-grid">
+      <div class="price-card"><div>Preço Mínimo</div><div class="price-card-val" id="p-min">R$ 0,00</div></div>
+      <div class="price-card"><div>WhatsApp / Salão</div><div class="price-card-val" id="p-wpp">R$ 0,00</div></div>
+      <div class="price-card"><div>iFood (+27% taxa)</div><div class="price-card-val" id="p-ifood">R$ 0,00</div></div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-primary">💾 Salvar Ficha</button></div>
+  </div>
+</div>
+</body>
+</html>
